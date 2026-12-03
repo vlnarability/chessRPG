@@ -1,0 +1,33 @@
+# Node & Tooling
+node_modules/
+.pnpm-store/
+dist/
+build/
+.next/
+out/
+coverage/
+*.log
+
+# Godot Engine
+.godot/
+.import/
+export/
+export_presets.cfg
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pat
+token.txt
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
