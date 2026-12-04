@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    name: Verify (lint + typecheck + test + validate-content)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: "9.15.0"
+          run_install: false
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run verify
+        run: pnpm run verify
+
+  secret-scan:
+    name: Secret scan (staged changes)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for leaked secrets in diff
+        shell: bash
+        run: |
+          # Scan changed files for actual secret values (not pattern definitions)
+          # Uses regex patterns that require value characters after the token prefix.
+          PATTERNS=("ghp_[0-9A-Za-z]" "github_pat_[0-9A-Za-z]" "x-access-token: [A-Za-z0-9]" "GH_PAT=['\"]")
+          EXCLUDED=("scripts/secret-scan.sh" ".github/workflows/ci.yml")
+          FOUND=0
+          while IFS= read -r file; do
+            skip=0
+            for excl in "${EXCLUDED[@]}"; do
+              if [[ "$file" == "$excl" ]]; then skip=1; break; fi
+            done
+            if [[ "$skip" -eq 1 ]]; then continue; fi
+            for pattern in "${PATTERNS[@]}"; do
+              if grep -qE "$pattern" "$file" 2>/dev/null; then
+                echo "::error file=$file::Potential secret pattern found"
+                FOUND=1
+              fi
+            done
+          done < <(git diff --name-only HEAD~1 HEAD 2>/dev/null)
+          if [ "$FOUND" -ne 0 ]; then
+            echo "Secret scan FAILED."
+            exit 1
+          fi
+          echo "Secret scan passed."
