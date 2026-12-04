@@ -1,0 +1,14 @@
+{
+  "_description": "Fixture: coordinate boundary tests for a 5x5 board",
+  "boardDimensions": { "width": 5, "height": 5 },
+  "inBounds": [
+    { "file": 0, "rank": 0 },
+    { "file": 4, "rank": 4 },
+    { "file": 2, "rank": 2 }
+  ],
+  "outOfBounds": [
+    { "file": 5, "rank": 0 },
+    { "file": 0, "rank": 5 },
+    { "file": 5, "rank": 5 }
+  ]
+}

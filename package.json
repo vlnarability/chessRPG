@@ -1,0 +1,32 @@
+{
+  "name": "chess-rpg",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "lint": "pnpm -r --filter './packages/**' --filter './tools/**' run lint",
+    "typecheck": "pnpm -r --filter './packages/**' --filter './tools/**' run typecheck",
+    "test": "./node_modules/.bin/vitest run --config vitest.root.config.ts",
+    "test:unit": "./node_modules/.bin/vitest run --config vitest.root.config.ts",
+    "test:regression": "./node_modules/.bin/vitest run --config vitest.root.config.ts tests/regression/runner.test.ts",
+    "test:godot": "node scripts/test-godot.js",
+    "validate-content": "TSX_TSCONFIG_PATH=tsconfig.cli.json ./node_modules/.bin/tsx tools/content-validator/src/cli.ts packages/content",
+    "simulate": "TSX_TSCONFIG_PATH=tsconfig.cli.json ./node_modules/.bin/tsx tools/campaign-simulator/src/cli.ts packages/content",
+    "verify": "pnpm run typecheck && pnpm run lint && pnpm run test && pnpm run validate-content",
+    "build": "pnpm -r run build"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.5",
+    "@typescript-eslint/eslint-plugin": "7.1.1",
+    "@typescript-eslint/parser": "7.1.1",
+    "eslint": "8.57.0",
+    "prettier": "3.2.5",
+    "tsx": "4.7.1",
+    "typescript": "5.3.3",
+    "vitest": "1.2.2",
+    "zod": "3.22.4"
+  }
+}

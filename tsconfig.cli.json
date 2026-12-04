@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@chess-rpg/shared-types": ["./packages/shared-types/src/index.ts"],
+      "@chess-rpg/game-core": ["./packages/game-core/src/index.ts"],
+      "@chess-rpg/content": ["./packages/content/src/index.ts"]
+    }
+  }
+}

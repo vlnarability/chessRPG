@@ -1,0 +1,17 @@
+{
+  "id": "smoke-001",
+  "description": "Smoke test: regression runner framework is operational",
+  "tags": ["smoke", "infrastructure"],
+  "seed": "fixed-seed-001",
+  "steps": [
+    {
+      "action": "echo",
+      "input": "hello",
+      "expectedOutput": "hello"
+    },
+    {
+      "action": "noop",
+      "input": null
+    }
+  ]
+}
