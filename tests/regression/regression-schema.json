@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chess RPG Regression Scenario",
+  "description": "Schema for permanent regression scenarios. Every fixed bug gets one (TDD §16, Prompt 00 §D).",
+  "type": "object",
+  "required": ["scenarioId", "schemaVersion", "bugRef", "description", "seed", "steps", "assertions"],
+  "properties": {
+    "scenarioId": {
+      "type": "string",
+      "description": "Unique identifier, e.g. 'REG-001'."
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "bugRef": {
+      "type": "string",
+      "description": "Reference to the bug/issue this scenario guards against."
+    },
+    "description": {
+      "type": "string",
+      "description": "What bug this scenario proves is fixed."
+    },
+    "seed": {
+      "type": "string",
+      "description": "Fixed seed so the scenario is fully deterministic."
+    },
+    "setup": {
+      "type": "object",
+      "description": "Initial authoritative state for the scenario."
+    },
+    "steps": {
+      "type": "array",
+      "description": "Ordered commands to replay.",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string" },
+          "payload": {}
+        }
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "description": "Assertions to verify after all steps are replayed.",
+      "items": {
+        "type": "object",
+        "required": ["check", "expected"],
+        "properties": {
+          "check": { "type": "string", "description": "JSONPath or named assertion." },
+          "expected": {},
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}

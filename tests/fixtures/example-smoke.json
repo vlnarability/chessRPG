@@ -1,0 +1,13 @@
+{
+  "fixtureId": "smoke-001",
+  "schemaVersion": "1.0",
+  "description": "Smoke test fixture: verifies the fixture format is parseable and schema version is valid.",
+  "seed": "smoke-seed-001",
+  "setup": {
+    "note": "No game state needed for a smoke test."
+  },
+  "steps": [],
+  "expected": {
+    "passed": true
+  }
+}

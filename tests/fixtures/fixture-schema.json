@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chess RPG Test Fixture",
+  "description": "Schema for deterministic test fixtures used in unit and integration tests.",
+  "type": "object",
+  "required": ["fixtureId", "schemaVersion", "description", "seed"],
+  "properties": {
+    "fixtureId": {
+      "type": "string",
+      "description": "Unique identifier for this fixture."
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Schema version for this fixture format."
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of what this fixture tests."
+    },
+    "seed": {
+      "type": "string",
+      "description": "Fixed seed for deterministic RNG in this fixture."
+    },
+    "setup": {
+      "type": "object",
+      "description": "Initial state configuration."
+    },
+    "steps": {
+      "type": "array",
+      "description": "Ordered sequence of commands/actions to apply.",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string" },
+          "payload": {}
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "description": "Expected final state or assertions."
+    }
+  }
+}
