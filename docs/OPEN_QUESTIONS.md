@@ -1,6 +1,6 @@
-# Chess RPG � Open Questions & Tuning Log
+# Chess RPG  Open Questions & Tuning Log
 
-> Log of unresolved design decisions, tuning parameters, and open questions added during development per Prompt 00 �G.
+> Log of unresolved design decisions, tuning parameters, and open questions added during development per Prompt 00 §G.
 
 ## Unresolved Design Points (Carried from Audit / Prompt 00)
 1. **License undecided:** Project license has not yet been selected (added Prompt 02).
@@ -11,3 +11,9 @@
 6. **Half-day construction rounding tie behavior:** Consistent rule for rounding half-day construction durations (resolved and tested in implementation).
 7. **Encounter probabilities & balance coefficients:** Exact probabilities, reward coefficients, and scaling curves.
 8. **Construction half-day rounding:** Tie-breaking behavior when construction duration lands on exact half-days.
+
+## Prompt 03 Additions
+
+9. **Godot headless binary:** Godot 4 headless binary not yet obtained for the current WSL/Windows environment. `test:godot` is a documented placeholder (see docs/BLOCKED.md BLOCKED-01). Enabled in Prompt 23.
+10. **Extra-action chain caps (config):** Per-unit and total action chain caps are configuration values to be determined through balance testing (TDD §7.3). Logged here as tuning-TBD; defaults will be placed in a config file when implemented in Prompt 06.
+11. **AI difficulty time/depth budgets:** Maximum search time (60 s noted in TDD §10.3), node counts, and candidate-selection numbers are tuning-TBD. Logged here; full parameters defined in Prompt 11.
