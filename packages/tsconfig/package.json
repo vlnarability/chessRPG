@@ -1,0 +1,15 @@
+{
+  "name": "@chess-rpg/tsconfig",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./base.json"
+  },
+  "scripts": {
+    "typecheck": "echo 'No typecheck for tsconfig'",
+    "lint": "echo 'No lint for tsconfig'",
+    "test": "echo 'No tests for tsconfig'",
+    "verify": "echo 'tsconfig OK'"
+  }
+}
