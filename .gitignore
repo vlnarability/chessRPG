@@ -23,6 +23,12 @@ export_presets.cfg
 *.pat
 token.txt
 
+# TypeScript build artifacts
+*.tsbuildinfo
+
+# Tools directory (Windows Godot binaries not for repo)
+.tools/
+
 # OS & Editor
 .DS_Store
 Thumbs.db
