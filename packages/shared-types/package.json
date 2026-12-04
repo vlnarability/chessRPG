@@ -1,0 +1,30 @@
+{
+  "name": "@chess-rpg/shared-types",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "lint": "echo 'No eslint yet - added in Prompt 05'",
+    "test": "vitest run",
+    "verify": "pnpm run typecheck && pnpm run test"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.19",
+    "typescript": "5.3.3",
+    "vitest": "1.2.2"
+  },
+  "dependencies": {
+    "zod": "3.22.4"
+  }
+}
