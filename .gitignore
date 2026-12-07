@@ -37,3 +37,12 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# Root-level duplicates of docs/*.md (canonical copies are tracked under docs/)
+/AUDIT.md
+/DECISIONS.md
+/DEPENDENCIES.md
+/GDD.md
+/PROMPTS.md
+/ROADMAP.md
+/TDD.md
