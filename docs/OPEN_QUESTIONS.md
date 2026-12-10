@@ -18,3 +18,12 @@
 10. **Extra-action chain caps (config):** Per-unit and total action chain caps are configuration values to be determined through balance testing (TDD §7.3). Logged here as tuning-TBD; defaults will be placed in a config file when implemented in Prompt 06.
 11. **AI difficulty time/depth budgets:** Maximum search time (60 s noted in TDD §10.3), node counts, and candidate-selection numbers are tuning-TBD. Logged here; full parameters defined in Prompt 11.
 12. **Next.js webpack ESM import resolution (Prompt 03):** Workspace TypeScript packages use `.js` extensions in ESM imports (Node.js convention). Next.js/webpack cannot resolve these without a custom webpack alias. The web prototype uses `@chess-rpg/game-core/web` (a bundler-friendly entry point without `.js` extension chain imports) as a workaround. A proper build pipeline (Vite or compiled outputs) will eliminate this workaround in Prompt 23+.
+
+## Prompt 04 Additions
+
+13. **Custom minimax Steam Deck performance:** Custom TypeScript engine achieves ~80-160k nodes/sec in Node.js; estimated 3-5x slower on Steam Deck (Zen 2, 2.4 GHz). Depth/time budgets in Prompt 11 must account for this.
+14. **Evaluation weight tuning (Prompt 04/11/32):** Handcrafted evaluation terms (material, king safety, center control, piece activity, pawn structure, aggression, territory) need calibration via simulation. Initial weights in ADR-001 are starting points; Prompt 32 balance pass will finalize.
+15. **Nonstandard action search branching:** Modified pawns, abilities, and triggers increase branching factor. Action-chain caps (Prompt 06 config) and move ordering must contain search explosion.
+16. **Web Worker / Godot thread integration:** Custom engine must run off main thread. Interface defined in Prompt 04; implementation in Prompt 11 (web) and Prompt 24 (Godot).
+17. **Determinism across runtimes:** Same seed + profile must yield identical decisions in TypeScript (web) and GDScript (Godot). Cross-runtime parity gate (Prompt 25) will verify.
+18. **chess.js as rules baseline only:** chess.js adapter provides no search; used only for standard chess move-generation validation in benchmark suite.
