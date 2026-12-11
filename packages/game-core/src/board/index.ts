@@ -1,1 +1,2 @@
-export const MODULE_STUB = true;
+export { BoardStateImpl } from './state';
+export * from './coordinates';
