@@ -17,7 +17,7 @@ export default defineConfig({
     exclude: [
       "**/node_modules/**",
       "**/dist/**",
-      "apps/**",
+      "**/apps/**",
     ],
     environment: "node",
     // Print seed on failure for reproducibility (TDD §16)
