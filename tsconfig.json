@@ -9,6 +9,14 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "declaration": true,
-    "sourceMap": true
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@chess-rpg/shared-types": ["packages/shared-types/src/index.ts"],
+      "@chess-rpg/game-core": ["packages/game-core/src/index.ts"],
+      "@chess-rpg/content": ["packages/content/src/index.ts"],
+      "@chess-rpg/*": ["packages/*/src/index.ts"],
+      "game-core/*": ["packages/game-core/src/*"]
+    }
   }
 }
