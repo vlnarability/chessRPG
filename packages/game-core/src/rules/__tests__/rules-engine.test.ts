@@ -15,15 +15,15 @@ import {
   isActionLegal, 
   resolveActionChain, 
   applyStatusEffects 
-} from '/home/adam/Coding Projects/ChessRPG/packages/game-core/src/rules/engine.ts';
+} from '../engine.ts';
 import { 
   StatusManager, 
   createDefaultStatusManager 
-} from '/home/adam/Coding Projects/ChessRPG/packages/game-core/src/rules/status.ts';
+} from '../status.ts';
 import { 
   ActionEconomyManager, 
   createDefaultConfig 
-} from '/home/adam/Coding Projects/ChessRPG/packages/game-core/src/economy/index.ts';
+} from '../../economy/index.ts';
 import { 
   Rule, 
   RuleCategory, 
@@ -34,7 +34,7 @@ import {
   Status,
   ActionType,
   ActionRecord,
-} from '/home/adam/Coding Projects/ChessRPG/packages/game-core/src/rules/types.ts';
+} from '../types.ts';
 
 describe('Rules Engine - Rule Precedence', () => {
   it('should resolve permissions for default state', () => {
